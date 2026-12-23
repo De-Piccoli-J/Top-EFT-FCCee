@@ -1,6 +1,6 @@
 # Top-EFT-FCCee — Covariance Matrices
 
-This repository provides the EFT covariance matrices used for the FCC-ee top-quark pair production study (and comparison baselines), stored in JSON format with explicit coefficient ordering (`coeffs`).
+This repository provides the EFT covariance matrices used in the FCC-ee top-quark pair production study to combine constraints across datasets/projections, stored in JSON format with explicit coefficient ordering (`coeffs`).
 
 ## Contents & Bases
 
