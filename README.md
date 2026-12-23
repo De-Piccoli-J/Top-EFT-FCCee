@@ -1,2 +1,32 @@
-# Top-EFT-FCCee
-Supplementary material for the "Top-quark pair production sensitivity to heavy new physics at the FCC-ee" paper
+# Top-EFT-FCCee — Covariance Matrices
+
+This repository provides the EFT covariance matrices used for the FCC-ee top-quark pair production study (and comparison baselines), stored in JSON format with explicit coefficient ordering (`coeffs`).
+
+## Contents & Bases
+
+The matrices are organized across two coefficient bases (with the Wilson coefficients listed verbatim as `coeffs` keys in the JSON files, without additional operator definitions in this repository):
+
+1. **FCC-ee study basis (10 coefficients)** — `COV-FCC-ee-GEN` and `COV-FCC-ee-RECO`
+   * `coeffs`: `cpQM`, `cpt`, `ctW`, `ctZ`, `ctWI`, `ctZI`, `cQlM1`, `cQe1`, `ctl1`, `cte1`
+   * Includes both the **GEN-level** (`COV-FCC-ee-GEN`) and **RECO-level** (`COV-FCC-ee-RECO`) covariance matrices from our study.
+
+2. **Reference / HL-LHC projection basis (9 coefficients)** — `COV-SMEFIT` and `COV-IFICS`
+   * `coeffs`: `cQe1`, `cte1`, `ctl1`, `cQlM1`, `cpt`, `cpQM`, `cpQ3`, `ctW`, `ctZ`
+   * Contains the two reference / HL-LHC-related projection covariance matrices (`COV-SMEFIT` and `COV-IFICS`), noting that `COV-SMEFIT` omits `ctWI` and `ctZI` and includes `cpQ3`.
+
+## Regularization Note on `COV-SMEFIT`
+
+In `COV-SMEFIT`, `cte1` and `ctl1` are absent from the original fit/constraint set. To regularize the matrix while keeping the coefficient ordering aligned with the 9-parameter basis, very loose diagonal entries (`1e6`, with zero off-diagonal couplings) are placed on `cte1` and `ctl1`.
+
+* Treat those diagonal entries purely as numerical/regularization placeholders, **not** as physical constraints or meaningful uncertainties on `cte1` and `ctl1`.
+* Always read the `coeffs` array alongside each matrix before inverting, diagonalizing, or marginalizing, since the basis ordering differs between the two sets.
+
+## JSON Schema
+
+Each JSON file/entry follows:
+
+```json
+{
+  "coeffs": ["..."],
+  "<MATRIX_NAME>": [[...]]
+}
