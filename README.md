@@ -14,6 +14,8 @@ The matrices are organized across two coefficient bases (with the Wilson coeffic
    * `coeffs`: `cQe1`, `cte1`, `ctl1`, `cQlM1`, `cpt`, `cpQM`, `cpQ3`, `ctW`, `ctZ`
    * Both baseline projection matrices share this 9-coefficient basis, including `cpQ3` and omitting `ctWI` and `ctZI`.
 
+* Always read the `coeffs` array alongside each matrix before inverting, diagonalizing, or marginalizing, since the basis ordering differs between the two sets.
+
 ## Regularization Notes
 
 ### `COV-SMEFIT`
@@ -23,8 +25,6 @@ In `COV-SMEFIT`, `cte1` and `ctl1` are absent from the original fit/constraint s
 
 ### `COV-IFICS`
 `COV-IFICS` was reconstructed from the published correlation matrix. Due to limited numerical precision in the source entries, the resulting covariance matrix exhibited small negative eigenvalues. It was regularized to be positive-definite by replacing the negative eigenvalues with their **absolute values**; replacing them with very small positive values instead yields very similar results.
-
-* Always read the `coeffs` array alongside each matrix before inverting, diagonalizing, or marginalizing, since the basis ordering differs between the two sets.
 
 ## JSON Schema
 
