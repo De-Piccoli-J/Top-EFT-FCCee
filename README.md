@@ -12,13 +12,18 @@ The matrices are organized across two coefficient bases (with the Wilson coeffic
 
 2. **Reference / HL-LHC projection basis (9 coefficients)** — `COV-SMEFIT` and `COV-IFICS`
    * `coeffs`: `cQe1`, `cte1`, `ctl1`, `cQlM1`, `cpt`, `cpQM`, `cpQ3`, `ctW`, `ctZ`
-   * Contains the two reference / HL-LHC-related projection covariance matrices (`COV-SMEFIT` and `COV-IFICS`), noting that `COV-SMEFIT` omits `ctWI` and `ctZI` and includes `cpQ3`.
+   * Both baseline projection matrices share this 9-coefficient basis, including `cpQ3` and omitting `ctWI` and `ctZI`.
 
-## Regularization Note on `COV-SMEFIT`
+## Regularization Notes
 
+### `COV-SMEFIT`
 In `COV-SMEFIT`, `cte1` and `ctl1` are absent from the original fit/constraint set. To regularize the matrix while keeping the coefficient ordering aligned with the 9-parameter basis, very loose diagonal entries (`1e6`, with zero off-diagonal couplings) are placed on `cte1` and `ctl1`.
 
 * Treat those diagonal entries purely as numerical/regularization placeholders, **not** as physical constraints or meaningful uncertainties on `cte1` and `ctl1`.
+
+### `COV-IFICS`
+`COV-IFICS` was reconstructed from the published correlation matrix. Due to limited numerical precision in the source entries, the resulting covariance matrix exhibited small negative eigenvalues. It was regularized to be positive-definite by replacing the negative eigenvalues with their **absolute values**; replacing them with very small positive values instead yields very similar results.
+
 * Always read the `coeffs` array alongside each matrix before inverting, diagonalizing, or marginalizing, since the basis ordering differs between the two sets.
 
 ## JSON Schema
